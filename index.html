@@ -1,113 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>site</title>
+    <title>mccsite</title>
 
-<style>
-    html, body {
-        margin: 0;
-        padding: 0;
-        background: black;
-        color: white;
-    }
+    <style>
+        html, body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+        }
 
-    #ascii {
-        font-family: "Courier New", Courier, monospace;
-        font-size: 3px;
-        line-height: 3px;
-        letter-spacing: 0;
-        white-space: pre;
-        margin: 0;
-        padding: 0;
-        user-select: text;
-    }
-</style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
 </head>
 
 <body>
-
-<pre id="ascii">Loading...</pre>
-
-<script>
-
-const image = new Image();
-image.src = "portrait.jpg";
-
-// More characters = smoother tonal detail
-const chars = "@%#*+=-:. ";
-
-// Number of ASCII characters across the image
-const ASCII_COLUMNS = 900;
-
-image.onload = function () {
-
-    const imageAspect = image.height / image.width;
-
-    /*
-        Monospace characters are roughly twice as tall
-        as they are wide, so compensate for that.
-    */
-    const rows = Math.floor(
-        ASCII_COLUMNS * imageAspect * 0.5
-    );
-
-    const canvas = document.createElement("canvas");
-
-    canvas.width = ASCII_COLUMNS;
-    canvas.height = rows;
-
-    const ctx = canvas.getContext("2d");
-
-    ctx.drawImage(
-        image,
-        0,
-        0,
-        ASCII_COLUMNS,
-        rows
-    );
-
-    const pixels = ctx.getImageData(
-        0,
-        0,
-        ASCII_COLUMNS,
-        rows
-    ).data;
-
-    let ascii = "";
-
-    for (let y = 0; y < rows; y++) {
-
-        for (let x = 0; x < ASCII_COLUMNS; x++) {
-
-            const i = (y * ASCII_COLUMNS + x) * 4;
-
-            const r = pixels[i];
-            const g = pixels[i + 1];
-            const b = pixels[i + 2];
-
-            const brightness =
-                0.2126 * r +
-                0.7152 * g +
-                0.0722 * b;
-
-            const index = Math.floor(
-                (brightness / 255) *
-                (chars.length - 1)
-            );
-
-            ascii += chars[index];
-        }
-
-        ascii += "\n";
-    }
-
-    document.getElementById("ascii").textContent = ascii;
-};
-
-</script>
-
+    <img src="under-construction.gif" alt="Under construction">
 </body>
 </html>

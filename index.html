@@ -4,167 +4,109 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>ASCII</title>
+<title>site</title>
 
 <style>
     html, body {
         margin: 0;
         padding: 0;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
         background: black;
+        color: white;
     }
 
-    canvas {
-        display: block;
-        width: 100vw;
-        height: 100vh;
-        background: black;
+    #ascii {
+        font-family: "Courier New", Courier, monospace;
+        font-size: 3px;
+        line-height: 3px;
+        letter-spacing: 0;
+        white-space: pre;
+        margin: 0;
+        padding: 0;
+        user-select: text;
     }
 </style>
 </head>
 
 <body>
 
-<canvas id="ascii"></canvas>
+<pre id="ascii">Loading...</pre>
 
 <script>
+
 const image = new Image();
 image.src = "portrait.jpg";
 
-const canvas = document.getElementById("ascii");
-const ctx = canvas.getContext("2d");
-
-// Dark -> light
+// More characters = smoother tonal detail
 const chars = "@%#*+=-:. ";
 
-// Increase this for even more ridiculous resolution.
-// 300–400 is already extremely dense.
-const ASCII_COLUMNS = 750;
+// Number of ASCII characters across the image
+const ASCII_COLUMNS = 300;
 
-image.onload = () => {
-    renderASCII();
-};
-
-window.addEventListener("resize", renderASCII);
-
-function renderASCII() {
-
-    const screenWidth = window.innerWidth;
-    const screenHeight = window.innerHeight;
-
-    const dpr = window.devicePixelRatio || 1;
-
-    canvas.width = screenWidth * dpr;
-    canvas.height = screenHeight * dpr;
-
-    canvas.style.width = screenWidth + "px";
-    canvas.style.height = screenHeight + "px";
-
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    ctx.fillStyle = "black";
-    ctx.fillRect(0, 0, screenWidth, screenHeight);
-
-    /*
-        Characters are taller than they are wide.
-        This compensates so the portrait does not get stretched.
-    */
-    const charAspect = 0.50;
+image.onload = function () {
 
     const imageAspect = image.height / image.width;
 
-    const cols = ASCII_COLUMNS;
-    const rows = Math.floor(cols * imageAspect * charAspect);
+    /*
+        Monospace characters are roughly twice as tall
+        as they are wide, so compensate for that.
+    */
+    const rows = Math.floor(
+        ASCII_COLUMNS * imageAspect * 0.5
+    );
 
-    // Hidden canvas for reading image pixels
-    const sampleCanvas = document.createElement("canvas");
-    sampleCanvas.width = cols;
-    sampleCanvas.height = rows;
+    const canvas = document.createElement("canvas");
 
-    const sampleCtx = sampleCanvas.getContext("2d", {
-        willReadFrequently: true
-    });
+    canvas.width = ASCII_COLUMNS;
+    canvas.height = rows;
 
-    sampleCtx.drawImage(
+    const ctx = canvas.getContext("2d");
+
+    ctx.drawImage(
         image,
         0,
         0,
-        cols,
+        ASCII_COLUMNS,
         rows
     );
 
-    const pixels = sampleCtx.getImageData(
+    const pixels = ctx.getImageData(
         0,
         0,
-        cols,
+        ASCII_COLUMNS,
         rows
     ).data;
 
-    /*
-        Work out the largest font that lets the entire
-        ASCII photograph fit on screen.
-    */
-
-    const fontFromWidth = screenWidth / (cols * 0.60);
-    const fontFromHeight = screenHeight / rows;
-
-    const fontSize = Math.min(
-        fontFromWidth,
-        fontFromHeight
-    );
-
-    const charWidth = fontSize * 0.60;
-    const charHeight = fontSize;
-
-    const artWidth = cols * charWidth;
-    const artHeight = rows * charHeight;
-
-    const startX = (screenWidth - artWidth) / 2;
-    const startY = (screenHeight - artHeight) / 2;
-
-    ctx.font = `${fontSize}px monospace`;
-    ctx.textBaseline = "top";
-
-    let pixel = 0;
+    let ascii = "";
 
     for (let y = 0; y < rows; y++) {
 
-        for (let x = 0; x < cols; x++) {
+        for (let x = 0; x < ASCII_COLUMNS; x++) {
 
-            const r = pixels[pixel];
-            const g = pixels[pixel + 1];
-            const b = pixels[pixel + 2];
+            const i = (y * ASCII_COLUMNS + x) * 4;
 
-            // Human-perceived brightness
+            const r = pixels[i];
+            const g = pixels[i + 1];
+            const b = pixels[i + 2];
+
             const brightness =
                 0.2126 * r +
                 0.7152 * g +
                 0.0722 * b;
 
-            const charIndex = Math.floor(
-                (brightness / 255) * (chars.length - 1)
+            const index = Math.floor(
+                (brightness / 255) *
+                (chars.length - 1)
             );
 
-            const char = chars[charIndex];
-
-            /*
-                Each ASCII character retains the colour
-                of the corresponding source pixel.
-            */
-            ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
-
-            ctx.fillText(
-                char,
-                startX + x * charWidth,
-                startY + y * charHeight
-            );
-
-            pixel += 4;
+            ascii += chars[index];
         }
+
+        ascii += "\n";
     }
-}
+
+    document.getElementById("ascii").textContent = ascii;
+};
+
 </script>
 
 </body>

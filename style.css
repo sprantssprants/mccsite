@@ -1,6 +1,6 @@
 * { box-sizing: border-box; }
 :root { color-scheme: light; --ink: #252423; --red: #b62732; --line: #d8d5cf; }
-body { margin: 0; background: #faf9f6; color: var(--ink); font: 1.12rem/1.65 "STIX Two Text", Georgia, serif; }
+body { margin: 0; background: #ffffff; color: var(--ink); font: 1.12rem/1.65 "STIX Two Text", Georgia, serif; }
 main { max-width: 56rem; margin: auto; padding: clamp(1.3rem, 5vw, 3rem) clamp(1rem, 4vw, 2.4rem) 5rem; }
 article { display: flow-root; }
 .portrait { float: right; width: clamp(6rem, 24vw, 13rem); height: auto; margin: .3rem 0 1rem clamp(1.1rem, 4vw, 2.25rem); border-radius: .35rem; }

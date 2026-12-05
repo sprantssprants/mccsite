@@ -1,11 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>dec 5 test</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Maggie McCarthy</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="volterra.js" defer></script>
 </head>
 <body>
-    <p>dec 5 test</p>
+    <main>
+        <article aria-labelledby="name">
+            <img class="portrait" src="mccarthy.jpg" alt="Maggie McCarthy" width="480" height="480">
+            <h1 id="name">Maggie McCarthy</h1>
+            <p>I am currently a DPhil student in the Numerical Analysis Group at the University of Oxford, supervised by Professor Patrick Farrell. My research focuses on efficient numerical algorithms for spectral computations involving infinite-dimensional operators.</p>
+            <p>Previously, I completed an MSc in Mathematical Modelling and Scientific Computing (MMSC) at the University of Oxford. I finished this Master's with first-class marks in 2026.</p>
+            <p>Before my Master's, I completed an Honours degree in Applied Mathematics from Memorial University of Newfoundland (MUN). I also completed a minor in Philosophy. I find that both mathematics and philosophy complement each other really well. Both subject areas help me think critically about real-world problems.</p>
+            <p>While at MUN, I spent five summers working in research with Dr. Scott MacLachlan (4 summers) and Dr. Ronald Haynes (5 summers). During those summers, I learned and worked on creating and applying different physical solvers, adaptive mesh methods, and solution discovery methods for solving PDE's. In between my summer research, I held a MUCEP position in 2022 where I assisted in writing and proctoring local high school math competitions.</p>
+            <p>Outside academia, I enjoy hiking, hot yoga, running, travelling, and spending time with friends and family. I also founded the Mindfulness Society at MUN. When I am back in Newfoundland, one of my favourite ways to spend a day is hiking the East Coast Trail with my miniature poodle, Louis, and any friends willing to come along.</p>
+        </article>
+
+        <section aria-labelledby="demo-title">
+            <h2 id="demo-title">The Volterra pseudospectrum</h2>
+            <p>The Volterra operator integrates a square-integrable function from zero to <i>x</i>. On the space
+                <math><semantics><mrow><msup><mi>L</mi><mn>2</mn></msup><mo>(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">L^2(0,1)</annotation></semantics></math>,
+                it is defined by
+            </p>
+            <div class="equation">
+                <math display="block" aria-label="V f at x equals the integral from zero to x of f of t d t">
+                    <semantics>
+                        <mrow><mo>(</mo><mi>V</mi><mi>f</mi><mo>)</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo>
+                        <msubsup><mo>∫</mo><mn>0</mn><mi>x</mi></msubsup><mi>f</mi><mo>(</mo><mi>t</mi><mo>)</mo><mspace width="0.18em"></mspace><mi mathvariant="normal">d</mi><mi>t</mi><mo>.</mo></mrow>
+                        <annotation encoding="application/x-tex">(Vf)(x)=\int_0^x f(t)\,\mathrm{d}t.</annotation>
+                    </semantics>
+                </math>
+            </div>
+            <p>Its spectrum consists of the origin. Move the slider to see where the spectrum can reach when the operator is perturbed by at most ε in operator norm.</p>
+            <figure>
+                <div class="legend"><span><i class="swatch"></i> ε-pseudospectrum</span><span><i class="dot"></i> Spectrum {0}</span></div>
+                <canvas id="plot" role="img" aria-label="Volterra pseudospectrum in the complex plane" aria-describedby="extent"></canvas>
+                <figcaption>
+                    <div class="control"><label for="epsilon">Perturbation size ε</label><output id="reading" for="epsilon">0.01</output></div>
+                    <input type="range" id="epsilon" min="-12" max="-1" value="-2" step="0.01" aria-describedby="scale">
+                    <div id="scale"><span>10<sup>−12</sup></span><span>Logarithmic scale</span><span>10<sup>−1</sup></span></div>
+                    <p id="extent" class="sr-only"></p>
+                </figcaption>
+            </figure>
+            <noscript>Enable JavaScript to use the slider.</noscript>
+        </section>
+    </main>
 </body>
 </html>
